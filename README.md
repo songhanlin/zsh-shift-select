@@ -2,7 +2,7 @@
 
 Editor-like shift+arrow text selection for zsh command line.
 
-![demo](https://raw.githubusercontent.com/YOUR_USERNAME/zsh-shift-select/main/demo.gif)
+![demo](https://raw.githubusercontent.com/songhanlin/zsh-shift-select/main/demo.gif)
 
 ## Features
 
@@ -22,7 +22,7 @@ Editor-like shift+arrow text selection for zsh command line.
 <summary><b>Oh My Zsh</b></summary>
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/zsh-shift-select ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-shift-select
+git clone https://github.com/songhanlin/zsh-shift-select ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-shift-select
 ```
 
 Add to `~/.zshrc`:
@@ -37,7 +37,7 @@ plugins=(... zsh-shift-select)
 <summary><b>Zinit</b></summary>
 
 ```bash
-zinit light YOUR_USERNAME/zsh-shift-select
+zinit light songhanlin/zsh-shift-select
 ```
 
 </details>
@@ -46,7 +46,7 @@ zinit light YOUR_USERNAME/zsh-shift-select
 <summary><b>Antigen</b></summary>
 
 ```bash
-antigen bundle YOUR_USERNAME/zsh-shift-select
+antigen bundle songhanlin/zsh-shift-select
 ```
 
 </details>
@@ -55,7 +55,7 @@ antigen bundle YOUR_USERNAME/zsh-shift-select
 <summary><b>Zplug</b></summary>
 
 ```bash
-zplug "YOUR_USERNAME/zsh-shift-select"
+zplug "songhanlin/zsh-shift-select"
 ```
 
 </details>
@@ -64,7 +64,7 @@ zplug "YOUR_USERNAME/zsh-shift-select"
 <summary><b>Manual</b></summary>
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/zsh-shift-select ~/.zsh-shift-select
+git clone https://github.com/songhanlin/zsh-shift-select ~/.zsh-shift-select
 echo 'source ~/.zsh-shift-select/zsh-shift-select.plugin.zsh' >> ~/.zshrc
 ```
 
