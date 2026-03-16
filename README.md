@@ -6,13 +6,14 @@
 
 | 快捷键 | 效果 |
 |--------|------|
-| `Shift+←/→` | 逐字符选中 |
+| `Shift+←/→` | 逐字符选中（自动复制到剪贴板） |
 | `Cmd+Shift+←` | 选中到行首 |
 | `Cmd+Shift+→` | 选中到行尾 |
-| `Cmd+C` | 复制选中内容 |
 | `Backspace / Delete` | 删除选中内容 |
 | `←` | 取消选中，光标跳到选区起始 |
 | `→` | 取消选中，光标跳到选区结束 |
+
+选中即复制，`Cmd+C` 保持终端原有复制功能不变。
 
 兼容 zsh-autosuggestions。
 
@@ -42,7 +43,6 @@ keybind = shift+arrow_left=csi:1;2D
 keybind = shift+arrow_right=csi:1;2C
 keybind = cmd+shift+arrow_left=csi:1;2H
 keybind = cmd+shift+arrow_right=csi:1;2F
-keybind = cmd+c=csi:67;9~
 ```
 
 或者直接运行一键脚本：
@@ -64,9 +64,6 @@ bash ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-shift-select/install-ghostty
 | `Shift+→` | Send Escape Sequence | `[1;2C` |
 | `Cmd+Shift+←` | Send Escape Sequence | `[1;2H` |
 | `Cmd+Shift+→` | Send Escape Sequence | `[1;2F` |
-| `Cmd+C` | Send Escape Sequence | `[67;9~` |
-
-同时开启 **Preferences → General → Selection → Copy on select**。
 
 </details>
 

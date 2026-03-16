@@ -12,6 +12,9 @@ _ss_select() {
   zle "$1"
   _ss_cursor=$CURSOR
   _ss_mark=$MARK
+  # Auto-copy selection to system clipboard
+  zle copy-region-as-kill
+  print -rn -- "$CUTBUFFER" | pbcopy
 }
 
 _ss_delregion() {
@@ -19,15 +22,6 @@ _ss_delregion() {
     zle kill-region
   else
     zle "$1"
-  fi
-}
-
-_ss_copy() {
-  if ((REGION_ACTIVE)); then
-    zle copy-region-as-kill
-    print -rn -- "$CUTBUFFER" | pbcopy
-    zle set-mark-command -n -1
-    _ss_cursor=-1; _ss_mark=-1
   fi
 }
 
@@ -44,14 +38,11 @@ for w in backward-delete-char delete-char; do
   zle -N _ss_d_$w
 done
 
-zle -N _ss_copy
-
 # --- Auto-deselect on non-selection keys ---
 # Arrow keys jump to correct end of selection (left→start, right→end)
 _ss_line_pre_redraw() {
   if ((REGION_ACTIVE)) \
     && [[ "$LASTWIDGET" != _ss_s_* ]] \
-    && [[ "$LASTWIDGET" != _ss_copy ]] \
     && [[ "$LASTWIDGET" != _ss_d_* ]] \
     && [[ "$LASTWIDGET" != _ss_line_pre_redraw ]]; then
     if ((_ss_mark >= 0)); then
@@ -80,8 +71,6 @@ bindkey $'\e[1;2C' _ss_s_forward-char
 # Cmd+Shift+Left/Right (or Shift+Home/End): select to line start/end
 bindkey $'\e[1;2H' _ss_s_beginning-of-line
 bindkey $'\e[1;2F' _ss_s_end-of-line
-# Copy selection to system clipboard
-bindkey $'\e[67;9~' _ss_copy
 # Backspace/Delete: delete selection
 bindkey "^?" _ss_d_backward-delete-char
 bindkey "^[[3~" _ss_d_delete-char
