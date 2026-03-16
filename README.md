@@ -1,82 +1,41 @@
 # zsh-shift-select
 
-Editor-like shift+arrow text selection for zsh command line.
+像编辑器一样，在终端命令行中用 Shift+方向键 选中文本。
 
-![demo](https://raw.githubusercontent.com/songhanlin/zsh-shift-select/main/demo.gif)
+## 功能
 
-## Features
+| 快捷键 | 效果 |
+|--------|------|
+| `Shift+←/→` | 逐字符选中 |
+| `Cmd+Shift+←` | 选中到行首 |
+| `Cmd+Shift+→` | 选中到行尾 |
+| `Cmd+C` | 复制选中内容 |
+| `Backspace / Delete` | 删除选中内容 |
+| `←` | 取消选中，光标跳到选区起始 |
+| `→` | 取消选中，光标跳到选区结束 |
 
-- `Shift+Left/Right` — Select text character by character
-- `Cmd+Shift+Left/Right` — Select to line start/end
-- `Cmd+C` — Copy selection to system clipboard
-- `Backspace/Delete` — Delete selected text
-- Arrow keys after selection — Cancel selection and jump to correct position (left→start, right→end)
-- Auto-deselect on any other key press
-- Compatible with zsh-autosuggestions
+兼容 zsh-autosuggestions。
 
-## Installation
+## 安装（Oh My Zsh）
 
-### 1. Install the plugin
-
-<details>
-<summary><b>Oh My Zsh</b></summary>
+**第一步：** 克隆插件
 
 ```bash
 git clone https://github.com/songhanlin/zsh-shift-select ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-shift-select
 ```
 
-Add to `~/.zshrc`:
+**第二步：** 编辑 `~/.zshrc`，在 plugins 中加上 `zsh-shift-select`
 
 ```bash
-plugins=(... zsh-shift-select)
+plugins=(git zsh-autosuggestions zsh-shift-select)
 ```
 
-</details>
+**第三步：** 配置终端（根据你用的终端选一个）
 
 <details>
-<summary><b>Zinit</b></summary>
+<summary><b>Ghostty</b>（点击展开）</summary>
 
-```bash
-zinit light songhanlin/zsh-shift-select
-```
-
-</details>
-
-<details>
-<summary><b>Antigen</b></summary>
-
-```bash
-antigen bundle songhanlin/zsh-shift-select
-```
-
-</details>
-
-<details>
-<summary><b>Zplug</b></summary>
-
-```bash
-zplug "songhanlin/zsh-shift-select"
-```
-
-</details>
-
-<details>
-<summary><b>Manual</b></summary>
-
-```bash
-git clone https://github.com/songhanlin/zsh-shift-select ~/.zsh-shift-select
-echo 'source ~/.zsh-shift-select/zsh-shift-select.plugin.zsh' >> ~/.zshrc
-```
-
-</details>
-
-### 2. Configure your terminal
-
-This plugin requires the terminal to send specific CSI escape sequences for shift+arrow keys.
-
-#### Ghostty
-
-Add to `~/.config/ghostty/config`:
+在 `~/.config/ghostty/config` 末尾加上：
 
 ```
 keybind = shift+arrow_left=csi:1;2D
@@ -86,31 +45,49 @@ keybind = cmd+shift+arrow_right=csi:1;2F
 keybind = cmd+c=csi:67;9~
 ```
 
-Or run the install script:
+或者直接运行一键脚本：
 
 ```bash
 bash ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-shift-select/install-ghostty.sh
 ```
 
-#### iTerm2
+</details>
 
-Go to **Preferences → Profiles → Keys** and add:
+<details>
+<summary><b>iTerm2</b>（点击展开）</summary>
 
-| Key | Action | Value |
-|-----|--------|-------|
-| `Shift+Left` | Send Escape Sequence | `[1;2D` |
-| `Shift+Right` | Send Escape Sequence | `[1;2C` |
-| `Cmd+Shift+Left` | Send Escape Sequence | `[1;2H` |
-| `Cmd+Shift+Right` | Send Escape Sequence | `[1;2F` |
+打开 **Preferences → Profiles → Keys**，添加以下映射：
+
+| 按键 | Action | 值 |
+|------|--------|----|
+| `Shift+←` | Send Escape Sequence | `[1;2D` |
+| `Shift+→` | Send Escape Sequence | `[1;2C` |
+| `Cmd+Shift+←` | Send Escape Sequence | `[1;2H` |
+| `Cmd+Shift+→` | Send Escape Sequence | `[1;2F` |
 | `Cmd+C` | Send Escape Sequence | `[67;9~` |
 
-> Enable **Copy on select** in Preferences → General → Selection to keep mouse copy working.
+同时开启 **Preferences → General → Selection → Copy on select**。
 
-### 3. Restart your terminal
+</details>
 
-## How It Works
+**第四步：** 重启终端，完成！
 
-The plugin uses zsh's built-in `REGION_ACTIVE` and `set-mark-command` to manage text selection. The terminal sends CSI escape sequences for shift+arrow keys, and the plugin binds these sequences to selection widgets. A `zle-line-pre-redraw` hook handles auto-deselection when non-selection keys are pressed.
+## 其他插件管理器
+
+```bash
+# Zinit
+zinit light songhanlin/zsh-shift-select
+
+# Antigen
+antigen bundle songhanlin/zsh-shift-select
+
+# Zplug
+zplug "songhanlin/zsh-shift-select"
+
+# 手动安装
+git clone https://github.com/songhanlin/zsh-shift-select ~/.zsh-shift-select
+echo 'source ~/.zsh-shift-select/zsh-shift-select.plugin.zsh' >> ~/.zshrc
+```
 
 ## License
 
